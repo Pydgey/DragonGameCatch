@@ -1,0 +1,66 @@
+[
+	{
+		"id": 1,
+		"name": "Flaster",
+		"type": [1],
+		"description": "Um pequeno dragão incandencente que mora dentro de uma concha.",
+		"base_stats": {
+			"hp": 45, "atk": 60, "sp_atak":15, 
+			"def": 40, "sp_def":30, "spd": 50
+		},
+		"egg_group":0,
+		"nivel_moves": {},
+		"habilities":[],
+		"sprite":"demo_fire.png",
+		"min_weight": 0,
+		"max_weight": 0
+	},
+	{
+		"id": 2,
+		"name": "",
+		"type": [2],
+		"description": "Um pequeno dragão incandencente que mora dentro de uma concha.",
+		"base_stats": {
+			"hp": 45, "atk": 60, "sp_atak":15, 
+			"def": 40, "sp_def":30, "spd": 50
+		},
+		"egg_group":0,
+		"nivel_moves": {},
+		"habilities":[],
+		"sprite":"demo_agua.png",
+		"min_weight": 0,
+		"max_weight": 0
+	},
+	{
+		"id": 3,
+		"name": "",
+		"type": [3],
+		"description": "Um pequeno dragão incandencente que mora dentro de uma concha.",
+		"base_stats": {
+			"hp": 45, "atk": 60, "sp_atak":15, 
+			"def": 40, "sp_def":30, "spd": 50
+		},
+		"egg_group":0,
+		"nivel_moves": {},
+		"habilities":[],
+		"sprite":"demo_grass.png",
+		"min_weight": 0,
+		"max_weight": 0
+	},
+	{
+		"id": 4,
+		"name": "",
+		"type": [4],
+		"description": "Um pequeno dragão incandencente que mora dentro de uma concha.",
+		"base_stats": {
+			"hp": 45, "atk": 60, "sp_atak":15, 
+			"def": 40, "sp_def":30, "spd": 50
+		},
+		"egg_group":0,
+		"nivel_moves": {},
+		"habilities":[],
+		"sprite":"demo_ground.png",
+		"min_weight": 0,
+		"max_weight": 0
+	},
+]

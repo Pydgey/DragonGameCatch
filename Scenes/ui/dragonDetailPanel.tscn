@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://wmsr8nyk8a3e"]
+
+[ext_resource type="Script" uid="uid://me8yxxnpcylo" path="res://Scripts/ui/DragonDetailPanel.gd" id="1_4n8ro"]
+[ext_resource type="Theme" uid="uid://m58kd8hkf75h" path="res://Theme/dragonDetailPanel.tres" id="1_27oed"]
+[ext_resource type="Texture2D" uid="uid://bb2i4kua3o84w" path="res://Sprites/Dragons/lugia.png" id="3_v8u3k"]
+[ext_resource type="Texture2D" uid="uid://cqkigrj2f7jvf" path="res://Sprites/UI/Time & weather.png" id="4_34xpm"]
+[ext_resource type="Texture2D" uid="uid://d0srhv5x67q2m" path="res://Sprites/Icons/fire.png" id="5_1qvf5"]
+
+[node name="DragonDetailPanel" type="TabContainer"]
+offset_right = 208.0
+offset_bottom = 240.0
+theme = ExtResource("1_27oed")
+tab_alignment = 2
+current_tab = 1
+clip_tabs = false
+script = ExtResource("1_4n8ro")
+
+[node name="geral" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Control" type="Control" parent="geral"]
+custom_minimum_size = Vector2(99, 105)
+layout_mode = 2
+
+[node name="icon" type="TextureRect" parent="geral/Control"]
+layout_mode = 2
+offset_top = 4.0
+offset_right = 200.0
+offset_bottom = 98.0
+texture = ExtResource("3_v8u3k")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="NinePatchRect" type="NinePatchRect" parent="geral/Control"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = -6.0
+offset_right = 160.0
+offset_bottom = 114.0
+texture = ExtResource("4_34xpm")
+region_rect = Rect2(64.2834, 16.4462, 47.4433, 47.2256)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="geral"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="name" type="Label" parent="geral/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "draconflame"
+
+[node name="level" type="Label" parent="geral/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "NV.05"
+
+[node name="type" type="TextureRect" parent="geral/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_1qvf5")
+stretch_mode = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="geral"]
+custom_minimum_size = Vector2(205, 56)
+layout_mode = 2
+
+[node name="stats" type="GridContainer" parent="geral/MarginContainer"]
+custom_minimum_size = Vector2(190, 5)
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 4
+
+[node name="lb_hp" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "HP:"
+
+[node name="hp" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+text = "50"
+
+[node name="lb_spd" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Velocidade:"
+
+[node name="spd" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+text = "60"
+
+[node name="lb_atk" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Ataque:"
+
+[node name="ataq" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+text = "15"
+
+[node name="lb_def" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Defesa:"
+
+[node name="def" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+text = "12"
+
+[node name="lb_spatk" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Special Ataque:"
+
+[node name="spatak" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+text = "15"
+
+[node name="lb_spdef" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Special Defesa"
+
+[node name="spdef" type="Label" parent="geral/MarginContainer/stats"]
+layout_mode = 2
+text = "15"
+
+[node name="skills" type="VBoxContainer" parent="."]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ataq1" type="Label" parent="skills"]
+layout_mode = 2
+
+[node name="ataq2" type="Label" parent="skills"]
+layout_mode = 2
+
+[node name="ataq3" type="Label" parent="skills"]
+layout_mode = 2
+
+[node name="ataq4" type="Label" parent="skills"]
+layout_mode = 2
+
+[node name="desc" type="Label" parent="skills"]
+layout_mode = 2

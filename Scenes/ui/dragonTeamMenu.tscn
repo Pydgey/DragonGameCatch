@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dlvetnnrtjtg1"]
+
+[ext_resource type="Script" uid="uid://bhwnuq1xi2brd" path="res://Scripts/ui/DragonTeamMenu.gd" id="1_ynn5m"]
+[ext_resource type="Texture2D" uid="uid://bv8upv730ofx8" path="res://Sprites/UI/UI books & more.png" id="2_8kjqx"]
+[ext_resource type="PackedScene" uid="uid://wmsr8nyk8a3e" path="res://Scenes/ui/dragonDetailPanel.tscn" id="2_crm2j"]
+
+[node name="TeamMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 72.0
+offset_bottom = 72.0
+script = ExtResource("1_ynn5m")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 456.0
+offset_bottom = 280.0
+texture = ExtResource("2_8kjqx")
+region_rect = Rect2(15.1067, 175.682, 96.6426, 49.7696)
+
+[node name="VBoxDragons" type="VBoxContainer" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 15.0
+offset_right = 200.0
+offset_bottom = 232.0
+
+[node name="DragonDetailPanel" parent="NinePatchRect" instance=ExtResource("2_crm2j")]
+layout_mode = 2
+offset_left = 256.0
+offset_top = -16.0
+offset_right = 461.0

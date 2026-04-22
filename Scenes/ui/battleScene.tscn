@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://clfjfi4ihscwi"]
+
+[ext_resource type="Script" uid="uid://beyfhk7ncln3n" path="res://Scripts/ui/BattleScene.gd" id="1_0bndm"]
+[ext_resource type="Texture2D" uid="uid://cp71hlxe35jlr" path="res://Sprites/Dragons/demo/demo_agua.png" id="1_7l2ua"]
+[ext_resource type="Texture2D" uid="uid://ccbd3mkee7815" path="res://Sprites/Dragons/demo/demo_dark.png" id="2_0bndm"]
+
+[sub_resource type="Gradient" id="Gradient_cnbah"]
+offsets = PackedFloat32Array(0, 0.0877193, 0.45614034, 0.88596493)
+colors = PackedColorArray(0.0508468, 0.00666746, 0.0988669, 1, 0.141001, 0.0292808, 0.22991, 1, 0.670588, 0.470588, 0.721569, 1, 0.7405349, 0.9438489, 0.8203234, 0.407843)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yfsau"]
+gradient = SubResource("Gradient_cnbah")
+fill_from = Vector2(0.709821, 1)
+fill_to = Vector2(0.53125, 0)
+metadata/_snap_count = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3yei7"]
+bg_color = Color(0.337255, 0.337255, 0.337255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mmm0o"]
+bg_color = Color(0.298039, 0.729412, 0.360784, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htwa8"]
+bg_color = Color(0.336608, 0.336608, 0.336608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s2fgr"]
+bg_color = Color(0.298039, 0.729412, 0.360784, 1)
+
+[node name="BattleScene" type="CanvasLayer" unique_id=91366924]
+script = ExtResource("1_0bndm")
+
+[node name="background" type="TextureRect" parent="." unique_id=122373491]
+offset_right = 480.0
+offset_bottom = 272.0
+texture = SubResource("GradientTexture2D_yfsau")
+
+[node name="playerDragon" type="TextureRect" parent="." unique_id=286599557]
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 192.0
+offset_bottom = 192.0
+texture = ExtResource("1_7l2ua")
+expand_mode = 1
+flip_h = true
+
+[node name="enemyDragon" type="TextureRect" parent="." unique_id=92927500]
+offset_left = 320.0
+offset_top = 64.0
+offset_right = 448.0
+offset_bottom = 192.0
+texture = ExtResource("2_0bndm")
+expand_mode = 1
+
+[node name="playerDragonHp" type="ProgressBar" parent="." unique_id=242867426]
+offset_left = 64.0
+offset_top = 48.0
+offset_right = 192.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_3yei7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mmm0o")
+value = 100.0
+show_percentage = false
+
+[node name="hpLabel" type="Label" parent="playerDragonHp" unique_id=2097996186]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 128.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "100/100"
+horizontal_alignment = 1
+
+[node name="enemyDragonhp" type="ProgressBar" parent="." unique_id=1766771417]
+anchors_preset = -1
+anchor_right = 0.008
+anchor_bottom = 0.03
+offset_left = 320.0
+offset_top = 48.0
+offset_right = 444.16
+offset_bottom = 57.9
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_htwa8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_s2fgr")
+value = 50.0
+show_percentage = false
+
+[node name="actions" type="Control" parent="." unique_id=510259459]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 192.0
+offset_right = 233.0
+offset_bottom = 272.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="actions" unique_id=1410364573]
+layout_mode = 0
+offset_right = 224.0
+offset_bottom = 80.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="actions/HBoxContainer" unique_id=804899404]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="bt_atack" type="Button" parent="actions/HBoxContainer/VBoxContainer" unique_id=659781201]
+layout_mode = 2
+text = "Atacar"
+
+[node name="bt_switch" type="Button" parent="actions/HBoxContainer/VBoxContainer" unique_id=2040056939]
+layout_mode = 2
+text = "Trocar"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="actions/HBoxContainer" unique_id=2003151275]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="bt_bag" type="Button" parent="actions/HBoxContainer/VBoxContainer2" unique_id=810391091]
+layout_mode = 2
+text = "Mochila"
+
+[node name="bt_run" type="Button" parent="actions/HBoxContainer/VBoxContainer2" unique_id=243791822]
+layout_mode = 2
+text = "Fugir"
+
+[node name="moves" type="Control" parent="." unique_id=762902830]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 192.0
+offset_right = 233.0
+offset_bottom = 272.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="moves" unique_id=1931517212]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.223
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -22.0
+offset_right = 0.0479736
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="moves/HBoxContainer" unique_id=1314092866]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="atq1" type="Button" parent="moves/HBoxContainer/VBoxContainer" unique_id=1708578685]
+layout_mode = 2
+text = "move 1
+"
+
+[node name="atq2" type="Button" parent="moves/HBoxContainer/VBoxContainer" unique_id=1059429373]
+layout_mode = 2
+text = "move 2"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="moves/HBoxContainer" unique_id=957314325]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="atq3" type="Button" parent="moves/HBoxContainer/VBoxContainer2" unique_id=656432279]
+layout_mode = 2
+text = "move 3"
+
+[node name="atq4" type="Button" parent="moves/HBoxContainer/VBoxContainer2" unique_id=1999920157]
+layout_mode = 2
+text = "move 4"
+
+[node name="back" type="Button" parent="moves/HBoxContainer" unique_id=273113659]
+layout_mode = 2
+text = "Voltar
+"
+
+[node name="messageBox" type="RichTextLabel" parent="." unique_id=1490811042]
+offset_left = 288.0
+offset_top = 192.0
+offset_right = 464.0
+offset_bottom = 256.0
+
+[connection signal="pressed" from="actions/HBoxContainer/VBoxContainer/bt_atack" to="." method="_on_bt_atack_pressed"]
+[connection signal="pressed" from="actions/HBoxContainer/VBoxContainer/bt_switch" to="." method="_on_bt_switch_pressed"]
+[connection signal="pressed" from="actions/HBoxContainer/VBoxContainer2/bt_bag" to="." method="_on_bt_bag_pressed"]
+[connection signal="pressed" from="actions/HBoxContainer/VBoxContainer2/bt_run" to="." method="_on_bt_run_pressed"]
+[connection signal="pressed" from="moves/HBoxContainer/VBoxContainer/atq1" to="." method="_on_atq_1_pressed"]
+[connection signal="pressed" from="moves/HBoxContainer/back" to="." method="_on_back_pressed"]

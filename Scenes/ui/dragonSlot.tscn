@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://ddfirtsxpaerv"]
+
+[ext_resource type="Script" uid="uid://bq458t1tktat8" path="res://Scripts/ui/DragonSlot.gd" id="1_lk4vy"]
+[ext_resource type="Texture2D" uid="uid://bv8upv730ofx8" path="res://Sprites/UI/UI books & more.png" id="1_wpg0s"]
+[ext_resource type="Texture2D" uid="uid://bb2i4kua3o84w" path="res://Sprites/Dragons/lugia.png" id="2_lk4vy"]
+[ext_resource type="Texture2D" uid="uid://cqkigrj2f7jvf" path="res://Sprites/UI/Time & weather.png" id="4_cbp7s"]
+[ext_resource type="Texture2D" uid="uid://d0srhv5x67q2m" path="res://Sprites/Icons/fire.png" id="5_cbp7s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjjwd"]
+bg_color = Color(0.868504, 0.817186, 0.859348, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1phen"]
+bg_color = Color(0.842256, 0.490162, 0.419638, 1)
+
+[node name="DragonSlot" type="NinePatchRect"]
+custom_minimum_size = Vector2(64, 64)
+layout_direction = 2
+anchors_preset = -1
+anchor_right = 0.483
+anchor_bottom = 0.237
+offset_right = -55.84
+offset_bottom = 0.00999832
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("1_wpg0s")
+region_rect = Rect2(111.112, 192.097, 34.3969, 15.4786)
+script = ExtResource("1_lk4vy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+offset_left = 6.0
+offset_top = 5.0
+offset_right = 160.0
+offset_bottom = 64.0
+theme_override_constants/separation = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="icon" type="TextureRect" parent="VBoxContainer/HBoxContainer/Control"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 39.0
+offset_bottom = 37.0
+texture = ExtResource("2_lk4vy")
+expand_mode = 2
+
+[node name="moldura" type="NinePatchRect" parent="VBoxContainer/HBoxContainer/Control"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 42.0
+offset_bottom = 40.0
+texture = ExtResource("4_cbp7s")
+region_rect = Rect2(64.5662, 16.0938, 47.1603, 47.6391)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="name" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "dragon teste 1"
+
+[node name="elementalIcon" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+texture = ExtResource("5_cbp7s")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="level" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "LV. 05"
+
+[node name="hp" type="ProgressBar" parent="VBoxContainer"]
+custom_minimum_size = Vector2(10, 7)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_rjjwd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1phen")
+value = 50.0
+show_percentage = false
+
+[node name="hp_value" type="Label" parent="VBoxContainer/hp"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = -4.0
+offset_right = 100.0
+offset_bottom = 10.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "35/50"
